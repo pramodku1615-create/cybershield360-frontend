@@ -1,0 +1,194 @@
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Button,
+  Chip,
+  Stack,
+} from "@mui/material";
+
+import {
+  PasswordOutlined,
+  EmailOutlined,
+  LanguageOutlined,
+  QrCodeScannerOutlined,
+  AccountBalanceOutlined,
+  SecurityOutlined,
+  ArrowForwardOutlined,
+} from "@mui/icons-material";
+
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+
+const UserDashboard = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const modules = [
+    {
+      title: "Password Analyzer",
+      description: "Check password strength and security.",
+      icon: PasswordOutlined,
+      path: "/user/password-analyzer",
+      enabled: true,
+    },
+    {
+      title: "Phishing Detector",
+      description: "Analyze suspicious emails and SMS.",
+      icon: EmailOutlined,
+      path: "/user/phishing-detector",
+      enabled: true,
+    },
+    {
+      title: "URL Scanner",
+      description: "Identify potentially suspicious website links.",
+      icon: LanguageOutlined,
+      path: "/user/url-scanner",
+      enabled: true,
+    },
+   {
+  title: "QR Code Scanner",
+  description: "Analyze QR codes for potential risks.",
+  icon: QrCodeScannerOutlined,
+  path: "/user/qr-scanner",
+  enabled: true,
+},
+    {
+      title: "Virtual Banking",
+      description: "Learn secure digital banking.",
+      icon: AccountBalanceOutlined,
+      path: "/user/banking",
+      enabled: false,
+    },
+    {
+      title: "Firewall Simulator",
+      description: "Understand network protection.",
+      icon: SecurityOutlined,
+      path: "/user/firewall",
+      enabled: false,
+    },
+  ];
+
+  return (
+    <Box>
+      {/* DASHBOARD HEADER */}
+
+      <Typography variant="h4" fontWeight={700}>
+        Welcome, {user?.fullName}
+      </Typography>
+
+      <Typography color="text.secondary" sx={{ mb: 4, mt: 1 }}>
+        Your Personal Cyber Security Dashboard
+      </Typography>
+
+      {/* CYBERSECURITY MODULES */}
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(2, 1fr)",
+            lg: "repeat(3, 1fr)",
+          },
+          gap: 3,
+        }}
+      >
+        {modules.map((module) => {
+          const Icon = module.icon;
+
+          return (
+            <Card
+              key={module.title}
+              variant="outlined"
+              sx={{
+                borderRadius: 3,
+                height: "100%",
+                transition: "0.3s",
+                "&:hover": {
+                  transform: "translateY(-4px)",
+                  borderColor: "primary.main",
+                  boxShadow: 4,
+                },
+              }}
+            >
+              <CardContent
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  height: "100%",
+                  boxSizing: "border-box",
+                  p: 3,
+                }}
+              >
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  sx={{ mb: 2 }}
+                >
+                  <Icon
+                    color="primary"
+                    sx={{ fontSize: 45 }}
+                  />
+
+                  <Chip
+                    label={
+                      module.enabled
+                        ? "Available"
+                        : "Coming Soon"
+                    }
+                    color={
+                      module.enabled
+                        ? "success"
+                        : "default"
+                    }
+                    size="small"
+                    variant="outlined"
+                  />
+                </Stack>
+
+                <Typography
+                  variant="h6"
+                  fontWeight={700}
+                >
+                  {module.title}
+                </Typography>
+
+                <Typography
+                  color="text.secondary"
+                  sx={{ my: 2, flexGrow: 1 }}
+                >
+                  {module.description}
+                </Typography>
+
+                <Button
+                  fullWidth
+                  variant={
+                    module.enabled
+                      ? "contained"
+                      : "outlined"
+                  }
+                  disabled={!module.enabled}
+                  endIcon={
+                    module.enabled
+                      ? <ArrowForwardOutlined />
+                      : null
+                  }
+                  onClick={() => navigate(module.path)}
+                >
+                  {module.enabled
+                    ? "Launch Module"
+                    : "Coming Soon"}
+                </Button>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </Box>
+    </Box>
+  );
+};
+
+export default UserDashboard;
