@@ -25,7 +25,7 @@ import { dashboardPath } from "../utils/session";
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import UserManagement from "../pages/admin/UserManagement";
 import PasswordAnalyzer from "../pages/modules/PasswordAnalyzer";
-import PhishingDetector from "../pages/modules/phishingDetector";
+import PhishingDetector from "../pages/modules/PhishingDetector.jsx";
 
 // ==========================================
 // LAZY LOADED PAGES
@@ -406,3 +406,4 @@ export default function AppRoutes() {
     </Suspense>
   );
 }
+
