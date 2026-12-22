@@ -25,13 +25,15 @@ import { dashboardPath } from "../utils/session";
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import UserManagement from "../pages/admin/UserManagement";
 import PasswordAnalyzer from "../pages/modules/PasswordAnalyzer";
-import PhishingDetector from "../pages/modules/PhishingDetector";
+import PhishingDetector from "../pages/modules/phishingDetector";
 
 // ==========================================
 // LAZY LOADED PAGES
 // ==========================================
 
-const LandingPage = lazy(() => import("../pages/public/LandingPage"));
+const LandingPage = lazy(() =>
+  import("../pages/public/LandingPage")
+);
 
 const WebsiteScanner = lazy(() =>
   import("../pages/modules/WebsiteScanner")
@@ -162,7 +164,14 @@ export default function AppRoutes() {
 
         {/* PUBLIC ROUTES */}
 
-        <Route path="/" element={<LandingPage />} />
+        <Route
+          path="/"
+          element={
+            <ErrorBoundary key="landing-page">
+              <LandingPage />
+            </ErrorBoundary>
+          }
+        />
 
         <Route path="/login" element={<Login />} />
 
@@ -397,5 +406,3 @@ export default function AppRoutes() {
     </Suspense>
   );
 }
-
-
